@@ -3,10 +3,10 @@
     <channel>
         <title>Amanu</title>
         <item>
-            <title>0.0.15</title>
-            <pubDate>Tue, 10 Nov 2026 00:20:21 -0800</pubDate>
-            <sparkle:version>18</sparkle:version>
-            <sparkle:shortVersionString>0.0.15</sparkle:shortVersionString>
+            <title>0.0.16</title>
+            <pubDate>Sat, 12 Dec 2026 18:35:08 -0800</pubDate>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>0.0.16</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<style>
@@ -29,47 +29,60 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 }
 </style>
 <ul>
-<li>Amanu now respects the macOS clipboard privacy setting for apps that read the clipboard. If Amanu is set to Ask or Deny, it no longer reads your clipboard, so dictation never brings up the system clipboard alert. It types the text instead of pasting it, and it never replaces a clipboard it cannot put back. If the text still cannot be inserted, the HUD says that clipboard access is off and offers Copy.</li>
-<li>Paste confirmation ends sooner when an app changes the pasted text, such as by formatting it, so the HUD and your restored clipboard no longer wait the full 0.7 s.</li>
-<li>In toggle mode or with a double-tap lock, the hotkey no longer needs two presses after a dictation that could not start or that stopped by itself (for example when the microphone was disconnected, the trial had ended, or an `amanu://dictate/stop` link ended it). The next press starts a new dictation.</li>
-<li>Escape with no recording in progress no longer throws away dictations that are still being transcribed.</li>
-<li>Turning dictation off, or quitting, while one dictation is being inserted and another waits no longer shows "Canceled." over text that still lands, and quitting no longer inserts a queued dictation as Amanu exits.</li>
-<li>Fixed a rare case where the microphone stayed on after a quick tap of a hold hotkey, if macOS reset the hotkey listener during the double-tap wait.</li>
-<li>Fixed a rare case where, after the app stalled, a new press of a hold hotkey right after a quick tap could end the new dictation at once.</li>
-<li>If microphone access is off, the HUD now says "Microphone access is off. Turn it on in System Settings." instead of "Microphone unavailable.", and the menu bar shows "Set up Amanu…" until access is back.</li>
-<li>If your microphone changes its sample rate or channel layout while it is open, Amanu now notices. The current dictation finishes, and the next one opens the microphone again with the new format, instead of reading it with the old settings.</li>
-<li>The audio thread does less work while you dictate. The Spectrum meter, the first-buffer log line, and the meter style check no longer run on it, and a locked microphone channel is copied directly. This lowers the chance of a dropped audio cycle under load.</li>
-<li>The menu bar no longer shows "setup incomplete" for a few seconds at each launch while the speech model loads.</li>
-<li>The recent dictations in the menu bar no longer miss the newest one when two dictations finish close together.</li>
-<li>Refine no longer makes you wait on a very long dictation it cannot finish. Before, a dictation of about 700 words or more ran the model for many seconds and then inserted the unrefined text anyway. Now Amanu inserts the unrefined text at once, also when the Refine model was unloaded after a pause, without loading it first. Short dictations also stop sooner when the model goes off track.</li>
-<li>Amanu now gives back the memory of the Refine model when it unloads the model, for example after the idle timer or when you turn Refine off. Before, about 1.7 GB stayed in use with the default model until you quit. Amanu also uses less memory while the model is loaded.</li>
-<li>Downloading a Refine model with Refine turned off no longer loads the model into memory.</li>
-<li>The Transcription settings no longer show "Downloading model" at 0% while Amanu only loads the speech model from disk, for example at launch.</li>
-<li>Deleting the speech model while it loads no longer leaves a "model unavailable" warning in the menu bar.</li>
-<li>Dictionary words are corrected more reliably on macOS 27. On some Macs, the boost model heard almost nothing, so few words in your Dictionary were fixed. Amanu now uses FluidAudio 0.18.3, which fixes this.</li>
-<li>A dictionary word that also appears inside another word (for example "sed" inside "used") can no longer change the wrong word when Amanu undoes a doubtful correction.</li>
-<li>With "Pause music" on, pausing and resuming Music and Spotify no longer freezes the HUD or the hotkey while the player answers. Music paused by Amanu now also resumes when you quit Amanu during a dictation.</li>
-<li>Fixed a rare case where a dictation ended with Escape left the volume lowered or music paused until the next dictation ended.</li>
-<li>If you start a new dictation while an earlier one is still being processed and the earlier one fails, the HUD now shows the error and its Copy button. Before, that error could be lost without a word.</li>
-<li>With the Dots meter, a new dictation started right after the previous one ended no longer shows a frozen meter.</li>
-<li>With the live transcript on, the draft line no longer goes blank for a moment when an earlier dictation finishes during a new one.</li>
-<li>In the floating orb, VoiceOver now says "Listening." at the start of every dictation, also after a very short tap.</li>
-<li>The HUD meters use less energy on Macs with a 120 Hz ProMotion display. They now draw at most 60 frames a second, at the same speed.</li>
-<li>With Reduce Motion on, the HUD no longer zooms in, drops open from the notch, or slides the floating orb open. It fades instead.</li>
-<li>The HUD's error panel can no longer be dragged away from its place by accident.</li>
-<li>On macOS 15, the Glass HUD material now has the same dark-mode contrast as Ink, so its text stays readable over light wallpapers.</li>
-<li>Fixed developer symbols: "open paren dash dash flag close paren" now gives "(--flag)", and a dash flag inside a spoken quote no longer gets a stray space.</li>
-<li>"Omit trailing period" now also works before a closing guillemet, so "«bonjour.»" loses its period like text in straight quotes.</li>
-<li>Opening Amanu again from Finder or Spotlight opens Settings again, also when the menu bar icon is hidden. On recent macOS versions it only brought Amanu forward with no window. There is now one Settings window for the menu item, Command-comma, and reopening Amanu.</li>
-<li>In Settings &gt; Hotkey, only one shortcut recorder records at a time. Starting a second one stops the first, so the dictation hotkey can no longer start a dictation while a recorder still shows "Press a key".</li>
-<li>Snippets left blank are removed when you leave the Snippets pane.</li>
-<li>The Dictionary pane opens and scrolls smoothly with a long list of terms. Its download bar now matches the one in Transcription.</li>
-<li>Fixed the cleanup model row in the setup window. It showed the download progress or failure of another model after you switched between Balanced and Best.</li>
-<li>Updates are now checked against Amanu's signature before they are unpacked, not after.</li>
-<li>Fixed a trial that could end on the first day when the Mac clock was wrong at the first launch. The trial now restarts from the correct date.</li>
+<li>Choose Chalk 45, Graphite, Pearl, or a Dynamic icon that follows your Mac’s appearance in Settings &gt; General.</li>
+<li>Switch between Aurora and Chalk 45 in Settings &gt; Appearance to change the colors of the halo, strings, and mark. Aurora stays selected by default.</li>
+</ul>
+<ul>
+<li>The menu bar shows your microphone, last transcription and refinement times, and Amanu’s memory use. Open Performance to check model readiness or copy the version and build number.</li>
+<li>The menu bar icon animates while listening and refining, then briefly shows a checkmark when text reaches the cursor. It respects Reduce Motion.</li>
+<li>Adjust cue volume in Settings &gt; General. Optional sounds for successful insertion and dictation errors are off by default.</li>
+<li>Live text, Spectrum, and the appearance preview now share the blue and violet colors of Aurora.</li>
+</ul>
+<ul>
+<li>Choosing Settings from the menu bar brings the window forward so you can use keyboard shortcuts without clicking it first.</li>
+<li>The ready sound now waits for live microphone input. You can speak as soon as you hear it. Preview Drift, Tap, Prism, or the original Classic in Settings &gt; General.</li>
+<li>The step-by-step setup wizard previews your dictation shortcut and explains what to do when macOS limits microphone access.</li>
+<li>The dictation display has a wider waveform, smoother halo lighting, and a shimmering mark that responds to your voice. The mark stays still with Reduce Motion enabled.</li>
+<li>Settings now has a searchable sidebar, colorful icons, and Back and Forward buttons. Shorter descriptions reflect your selected shortcut mode, display material, and recommended memory settings.</li>
+<li>The dictation display appears sooner when you press the shortcut. Amanu also does a better job of keeping quiet words at the start of a recording.</li>
+<li>Refined can use pauses in speech to prepare your text sooner. It preserves more punctuation and recognizes spoken corrections like “Bring the red folder, sorry, the green folder.”</li>
+<li>The orb now opens and closes smoothly. Before, it stuttered at about 15 frames a second while it widened and shrank.</li>
+<li>The dictation display has a new look. Ink is now a frosted pearl panel, and its text stays clear over busy or colorful windows. Glass is lit from behind while you speak.</li>
+<li>New Aurora option in Settings &gt; Appearance &gt; Material: a deep panel of slowly moving color.</li>
+<li>While you speak, a soft light runs around the dictation display and follows your voice. To turn it off, go to Settings &gt; Appearance and turn off "Voice glow". It is always off when Reduce Motion is on.</li>
+<li>New "Strings" meter style: glowing strings that swell with your voice. It is the default for new users. If you already chose a meter style, Amanu keeps it.</li>
+<li>The notch display is redesigned: a black panel that merges with the notch, with a softly lit lower edge.</li>
+<li>In Light Mode, the Ink panel now stays light over a dark desktop instead of turning mid-gray.</li>
+<li>With the Glass look in Light Mode, the success check mark, the paused waveform, the hands-free lock icon, and the error icon are now easier to see over a dark desktop. With Aurora, the error icon and the Strings meter are easier to see on some backgrounds.</li>
+<li>The HUD's shadow no longer stops at a hard line under the capsule. It now fades out fully on every side.</li>
+<li>The setup window is now tall enough for each step, so the Continue button is no longer cut off at the bottom.</li>
+<li>Amanu now runs with macOS Enhanced Security: a hardened memory allocator, read-only system library data, and stricter process rules. This makes memory bugs harder to exploit.</li>
+<li>Setup now asks for Accessibility the way macOS expects. The first click of "Open Accessibility settings" shows the macOS dialog, which adds Amanu to the Accessibility list and opens System Settings. A later click opens the list directly, and quick repeat clicks no longer open extra windows.</li>
+<li>When you turn on Accessibility, the hotkey starts at once, the setup window comes back to the front, and setup moves to the next step.</li>
+<li>"Still not working? Fix it" now appears only when the grant did not take, and it never resets a grant that works. If Accessibility is on but the hotkey cannot start, setup offers "Restart Amanu" instead of restarting on its own.</li>
+<li>The microphone step now has a single "Continue" button. It asks macOS for access, and the next click moves on after you answer.</li>
+<li>Downloading a cleanup model from setup no longer asks for notification permission. The setup window shows the progress.</li>
+<li>The try-it step now tells you when your hotkey is not active yet, and when a quick press of the globe key also opens the emoji picker or changes the input source, with a link to Keyboard settings.</li>
+<li>If System Settings cannot open a privacy pane directly, Amanu now opens the closest pane it can, or System Settings itself.</li>
+<li>Setup now opens with one line on what Amanu does and how many steps there are.</li>
+<li>You can pick your dictation language in setup, on the Speech model step. On a first run it starts on your Mac's language when Amanu supports it, and on English otherwise. If cleanup does not run for the language you pick, the step says so.</li>
+<li>"Skip setup" moved to the left side of the setup window, away from Continue.</li>
+<li>The try-it step shows your hotkey as a key, and says that Esc cancels, that you can say "new line" or "scratch that". In hold mode it also says that two taps of the hotkey start hands-free dictation.</li>
+<li>Setup now ends by showing that Amanu lives in the menu bar, and during the trial it says when your 14-day trial started.</li>
+<li>The menu bar menu now opens with a status line, such as "Ready - hold fn to dictate" or "Dictation is off", using your own hotkey.</li>
+<li>The recent dictations in the menu are now headed "Recent - click to copy", because a click copies them. "Paste Last Dictation" still inserts at the cursor.</li>
+<li>New in the menu bar menu: "History…" opens Settings on the History and privacy pane, "Microphone" and "Language" submenus change the same settings as Settings, and "Help" opens the online docs.</li>
+<li>"Check for Updates…" moved next to "Settings…" in the menu bar menu.</li>
+<li>Settings has a new layout: 12 panes in three groups, Dictation, Text, and Amanu, sorted by what you want to do. New panes: Formatting (spacing, capitalization, spoken formatting, and the voice commands) and Appearance (the dictation HUD, with a preview). Hotkey is now Shortcuts, Transcription is now Language and model, History and Privacy are one pane, and License now also shows the version, release notes, docs, and support.</li>
+<li>App Rules moved into the Refine pane as "Style by app and website", which also lists the apps and sites Amanu styles automatically.</li>
+<li>The Refine pane explains each style with a short example, shows the Balanced and Best models first, and keeps the rest under "More models".</li>
+<li>"Unload when idle", the per-app insertion method, "When the app changes", and the amanu:// switch moved to Advanced. Input sensitivity moved to Microphone.</li>
+<li>The trial line in Settings now shows the date your trial ends. The History stats read "0 min" until you dictate.</li>
+<li>The speech model size now reads the same everywhere: about 480 MB.</li>
+<li>The menu bar's Refine menu now calls its choices styles, and setup calls the optional model the Refine model.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.15/Amanu-0.0.15.dmg" length="15164029" type="application/octet-stream" sparkle:edSignature="Y1+36OcuuN23mFaFdMH5WFK/SX932YEMROzkGOVjQgWq+6Dqh35INOgekTECSm1NhnG3idjQJEcAcQduaC61DA=="/>
+            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.16/Amanu-0.0.16.dmg" length="19736792" type="application/octet-stream" sparkle:edSignature="HC78e5ozX8ZWq09LXNov/X3bdAtUy2O2MXqRJS81HtmEpTexgWR5iI3Cw769u2JaG5MhJHZcvFJ/wMm7t4NLCw=="/>
         </item>
     </channel>
 </rss>
