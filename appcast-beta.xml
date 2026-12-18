@@ -4,9 +4,9 @@
         <title>Amanu</title>
         <item>
             <title>0.0.17</title>
-            <pubDate>Thu, 17 Dec 2026 21:41:48 -0800</pubDate>
+            <pubDate>Fri, 18 Dec 2026 01:20:08 -0800</pubDate>
             <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>23</sparkle:version>
+            <sparkle:version>24</sparkle:version>
             <sparkle:shortVersionString>0.0.17</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
@@ -35,9 +35,11 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 <li>Improve capitalization after filler words and handling of spoken weekday corrections.</li>
 <li>Carry Chalk 45 colors through Live Text, onboarding, and appearance previews.</li>
 <li>Reclaim cached memory under pressure, reduce installer size, and update Sparkle to 2.9.5.</li>
+<li>The first dictation after an update shows “Preparing speech model…” while the speech model loads, instead of a frozen waveform. The speech model now loads before dictionary boosting, which loads only when your dictionary has terms.</li>
+<li>Status lines in the capsule, notch, and orb widen the HUD to fit instead of cutting off, so the speech model download shows its percentage again. The orb shows them inside its shape.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17-beta.2/Amanu-0.0.17.dmg" length="16143053" type="application/octet-stream" sparkle:edSignature="oMB00RbiVd/ao8FbZnIUlgXstdJGoN/lhLF3k+CMNuki07+CeaAqFoyf8uUUT0svuLL+zLX3ZpEBzySNAOXGAA=="/>
+            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17-beta.3/Amanu-0.0.17.dmg" length="16168169" type="application/octet-stream" sparkle:edSignature="a8qklhDpWo4fHdBUkZSLN+ZVc1t3Gw5Ak49LtnSO8qLC2tEhQrQQ9aUVZuwpIbQfLcSefoE3WUXzIC7in2QYBA=="/>
         </item>
     </channel>
 </rss>
