@@ -4,9 +4,8 @@
         <title>Amanu</title>
         <item>
             <title>0.0.17</title>
-            <pubDate>Fri, 18 Dec 2026 01:20:08 -0800</pubDate>
-            <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>24</sparkle:version>
+            <pubDate>Fri, 18 Dec 2026 01:27:09 -0800</pubDate>
+            <sparkle:version>25</sparkle:version>
             <sparkle:shortVersionString>0.0.17</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
@@ -39,7 +38,7 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 <li>Status lines in the capsule, notch, and orb widen the HUD to fit instead of cutting off, so the speech model download shows its percentage again. The orb shows them inside its shape.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17-beta.3/Amanu-0.0.17.dmg" length="16168169" type="application/octet-stream" sparkle:edSignature="a8qklhDpWo4fHdBUkZSLN+ZVc1t3Gw5Ak49LtnSO8qLC2tEhQrQQ9aUVZuwpIbQfLcSefoE3WUXzIC7in2QYBA=="/>
+            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17/Amanu-0.0.17.dmg" length="16168473" type="application/octet-stream" sparkle:edSignature="SH1zOLWxEIfWkCAD90hIXKSHTtvk3Sr4233t29CxHkHuTbj5o2AO17cRrqcXFzU/J8g2fXvDP0K4x2eX2IaFCw=="/>
         </item>
     </channel>
 </rss>
