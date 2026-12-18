@@ -4,9 +4,9 @@
         <title>Amanu</title>
         <item>
             <title>0.0.17</title>
-            <pubDate>Sun, 13 Dec 2026 02:46:07 -0800</pubDate>
+            <pubDate>Thu, 17 Dec 2026 21:41:48 -0800</pubDate>
             <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>22</sparkle:version>
+            <sparkle:version>23</sparkle:version>
             <sparkle:shortVersionString>0.0.17</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
@@ -30,10 +30,14 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 }
 </style>
 <ul>
-<li>Adaptive dictation is an optional experiment in Settings &gt; Advanced. Review one word pair locally or turn on occasional clarification prompts. Both learning and prompts are off by default.</li>
+<li>Beta channel: Adaptive dictation is an optional experiment in Settings &gt; Advanced. Review one word pair locally or turn on occasional clarification prompts. Both learning and prompts are off by default.</li>
+<li>Dictation starts with less work on the main thread. Refined can finish some short phrases faster and prepare edits during pauses with Live Text enabled.</li>
+<li>Improve capitalization after filler words and handling of spoken weekday corrections.</li>
+<li>Carry Chalk 45 colors through Live Text, onboarding, and appearance previews.</li>
+<li>Reclaim cached memory under pressure, reduce installer size, and update Sparkle to 2.9.5.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17-beta.1/Amanu-0.0.17.dmg" length="19887799" type="application/octet-stream" sparkle:edSignature="kOaFhBXuZE3RAgJuXTyTpPoFJME6dI7UdAzbyvtX7tA+FlTGwhCXJgHE5tvNIK81B6QkjB5b6yhMfI4gNBw2Bw=="/>
+            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.17-beta.2/Amanu-0.0.17.dmg" length="16143053" type="application/octet-stream" sparkle:edSignature="oMB00RbiVd/ao8FbZnIUlgXstdJGoN/lhLF3k+CMNuki07+CeaAqFoyf8uUUT0svuLL+zLX3ZpEBzySNAOXGAA=="/>
         </item>
     </channel>
 </rss>
