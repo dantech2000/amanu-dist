@@ -4,9 +4,9 @@
         <title>Amanu</title>
         <item>
             <title>0.0.18</title>
-            <pubDate>Sat, 26 Dec 2026 04:08:18 -0800</pubDate>
+            <pubDate>Sat, 26 Dec 2026 06:30:18 -0800</pubDate>
             <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>29</sparkle:version>
+            <sparkle:version>30</sparkle:version>
             <sparkle:shortVersionString>0.0.18</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
@@ -30,6 +30,8 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 }
 </style>
 <ul>
+<li>Beta 5 reduces the wait after you release the dictation key, especially when you finish speaking just before release. Amanu still listens for words that carry past release.</li>
+<li>With the 4B model in English Prompt mode, Amanu prepares the instructions at launch and can reuse work from pauses while you dictate. Your settings and downloaded models carry over.</li>
 <li>Beta 4 is a maintenance update to speech model loading, dictionary boosting, settings, and HUD rendering. Your existing preferences and downloaded models carry over.</li>
 <li>On the Beta channel, Amanu keeps a detailed diagnostic log on your Mac for 7 days, so a problem you report can be traced from the log alone. It never includes what you dictate. Settings &gt; General &gt; Diagnostic logs shows the folder.</li>
 <li>When an app is slow to show pasted text, for example while a call keeps the Mac busy, the HUD now says it couldn’t confirm the insert, instead of claiming it couldn’t insert text that then appears.</li>
@@ -39,7 +41,7 @@ code { font: 400 12px "SF Mono", ui-monospace, Menlo, monospace;
 <li>The HUD resizes smoothly: its outline moves at the display’s full frame rate in step with the content, instead of stepping behind it at about 12 frames per second, and a resize that is interrupted carries on without a jump.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.18-beta.4/Amanu-0.0.18.dmg" length="16182686" type="application/octet-stream" sparkle:edSignature="NdKfwVDCxodcGQBC4XC8+psmBwdwyqIwfkyAP5pDA35p0rH4umE28I2xvTjrxswufMs/yKbKxqOD88cRQj4bAQ=="/>
+            <enclosure url="https://github.com/dantech2000/amanu-dist/releases/download/v0.0.18-beta.5/Amanu-0.0.18.dmg" length="16192918" type="application/octet-stream" sparkle:edSignature="gwtIFtvH7AVhe1PBPCDfAMKtS3hSMa1bNARIqh0HdJ42prMgTUYVKsa9a/5E2LkhmvzJR4JCtHmUf+Nhak0sCA=="/>
         </item>
     </channel>
 </rss>
